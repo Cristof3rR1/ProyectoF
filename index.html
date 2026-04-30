@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Diablo Taquero | La Casa del Rojo</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <style>
+       
+        #mapa-osm { 
+            height: 450px; 
+            width: 100%; 
+            border: 4px solid #cc0000; /* Rojo Toluca */
+            border-radius: 15px;
+        }
+        /* Color personalizado del Toluca */
+        .bg-toluca { background-color: #cc0000; }
+        .text-toluca { color: #cc0000; }
+    </style>
+</head>
+<body class="bg-gray-50">
+<nav class="sticky top-0 z-50 bg-toluca text-white p-4 shadow-2xl">
+    <div class="container mx-auto flex justify-between items-center">
+        <span class="font-black text-2xl tracking-tighter italic">EL DIABLO TAQUERO</span>
+        <div class="space-x-4 font-bold text-sm uppercase">
+            <a href="#inicio" class="hover:text-gray-300">Inicio</a>
+            <a href="#productos" class="hover:text-gray-300">Menú</a>
+            <a href="#ubicacion" class="hover:text-gray-300">Ubicación</a>
+            <a href="#equipo" class="hover:text-gray-300">El Equipo</a>
+        </div>
+    </div>
+</nav>
+<header id="inicio" class="relative h-[500px] flex items-center justify-center text-center text-white">
+    <div class="absolute inset-0 bg-black/70 bg-[url('https://images.unsplash.com/photo-1514356665911-d392e447ffaf?q=80&w=1200')] bg-cover bg-center mix-blend-overlay"></div>
+    
+<div class="relative z-10 px-4">
+    <h1 class="text-5xl md:text-7xl font-black italic uppercase tracking-tighter text-black">
+        ¡Sabor de Primera <span class="text-red-600">División!</span>
+    </h1>
+    
+    <p class="mt-4 text-lg md:text-2xl max-w-2xl mx-auto font-medium text-gray-900">
+        En <span class="font-bold text-red-600">El Diablo Taquero</span> no solo servimos comida rápida; vivimos la pasión por el Rojo en cada bocado. Tacos, snacks y el mejor ambiente para disfrutar los partidos.
+    </p>
+
+        <div class="mt-8 flex justify-center gap-4">
+            <a href="#productos" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full transition shadow-lg">
+                Ver Menú
+            </a>
+            <a href="#ubicacion" class="bg-white text-red-600 hover:bg-gray-100 font-bold py-3 px-8 rounded-full transition shadow-lg">
+                ¿Dónde estamos?
+            </a>
+        </div>
+    </div>
+</header>
+<section id="productos" class="py-20 bg-gray-100">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-black text-center text-gray-900 mb-12 uppercase italic">Nuestra Alineación <span class="text-red-600">Titular</span></h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-b-8 border-red-600 transform hover:-translate-y-2 transition">
+                <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?q=80&w=500" alt="Tacos" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-800">Tacos "Chorizo Mayor"</h3>
+                    <p class="text-gray-600 mt-2 text-sm">Nuestra especialidad local con chorizo rojo de la casa y tortilla recién hecha.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-black text-red-600">$95</span>
+                        <span class="bg-red-100 text-red-600 text-xs font-bold px-3 py-1 rounded-full uppercase">El Favorito</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-b-8 border-red-600 transform hover:-translate-y-2 transition">
+                <img src="https://images.unsplash.com/photo-1562059390-a761a084768e?q=80&w=500" alt="Gringas" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-800">Gringas de "Campeonato"</h3>
+                    <p class="text-gray-600 mt-2 text-sm">Pastor de primera con queso fundido en doble tortilla de harina.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-black text-red-600">$80</span>
+                        <span class="bg-gray-100 text-gray-600 text-xs font-bold px-3 py-1 rounded-full uppercase">Goleadora</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden border-b-8 border-red-600 transform hover:-translate-y-2 transition">
+                <img src="https://images.unsplash.com/photo-1573821663912-569905455b1c?q=80&w=500" alt="Papas" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-800">Papas al "Ángulo"</h3>
+                    <p class="text-gray-600 mt-2 text-sm">Papas a la francesa bañadas en queso cheddar y trozos de tocino crujiente.</p>
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-2xl font-black text-red-600">$65</span>
+                        <span class="bg-gray-100 text-gray-600 text-xs font-bold px-3 py-1 rounded-full uppercase">Snack</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="ubicacion" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-black text-center text-gray-900 mb-4 uppercase italic">¿Dónde juega <span class="text-red-600">el Diablo?</span></h2>
+            <p class="text-center text-gray-600 mb-8 font-medium italic">Esquina de Villada y Constituyentes, Toluca (A un costado del Estadio).</p>
+            
+            <div id="mapa-osm" class="shadow-2xl mx-auto rounded-xl"></div>
+        </div>
+    </section>
+
+    <section id="equipo" class="py-20 bg-gray-900 text-white font-sans">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-black mb-12 uppercase italic">Nuestros <span class="text-red-600">Titulares</span></h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 justify-items-center">
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border border-red-600 w-full max-w-sm">
+                    <div class="w-24 h-24 bg-red-600 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-bold border-4 border-white">DT</div>
+                    <h4 class="text-xl font-bold uppercase italic">"El Profe"</h4>
+                    <p class="text-red-500 font-bold mb-4">Director Técnico</p>
+                    <p class="text-gray-400 text-sm italic">Estratega de la cocina y apasionado del Toluca.</p>
+                </div>
+
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border border-red-600 w-full max-w-sm">
+                    <div class="w-24 h-24 bg-gray-600 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-bold border-4 border-white">MT</div>
+                    <h4 class="text-xl font-bold uppercase italic">Don Beto</h4>
+                    <p class="text-red-500 font-bold mb-4">Maestro Taquero</p>
+                    <p class="text-gray-400 text-sm italic">El goleador del trompo al pastor.</p>
+                </div>
+
+                <div class="bg-gray-800 p-8 rounded-2xl shadow-lg border border-red-600 w-full max-w-sm">
+                    <div class="w-24 h-24 bg-red-700 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl font-bold border-4 border-white">C</div>
+                    <h4 class="text-xl font-bold uppercase italic">Lalo</h4>
+                    <p class="text-red-500 font-bold mb-4">Capitán de Meseros</p>
+                    <p class="text-gray-400 text-sm italic">Encargado de que la afición siempre esté satisfecha.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black text-gray-600 py-10 border-t border-red-900 text-center text-xs uppercase tracking-widest font-bold">
+        <p>El Diablo Taquero &copy; 2026 - Orgullosamente Rojo</p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Coordenadas: Esquina Villada y Constituyentes, Toluca
+        var lat = 19.2847; 
+        var lng = -99.6644;
+
+        var map = L.map('mapa-osm').setView([lat, lng], 17);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap'
+        }).addTo(map);
+
+        L.marker([lat, lng]).addTo(map)
+            .bindPopup('<b class="text-red-600 italic">EL DIABLO TAQUERO</b><br>¡Sabor de Primera!')
+            .openPopup();
+    </script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</body>
+
+</html>
